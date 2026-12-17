@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UK Portfolio & Savings Master Dashboard</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              850: '#132238',
+              900: '#0d192b',
+              950: '#08111e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Top Dark Slate / Emerald Executive Header -->
+  <header class="bg-gradient-to-r from-slate-950 via-navy-900 to-slate-900 text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+              </svg>
+            </span>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white">
+              UK Portfolio &amp; Savings Master Dashboard
+            </h1>
+          </div>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-300">
+            Executive Summary &bull; Real-Time Valuation, Tax Wrapper Diversification &amp; Look-Through Geographic Coverage
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-medium">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            53 Holdings &bull; Real-Time Pricing
+          </span>
+          <span class="inline-flex items-center px-3 py-1.5 rounded-full bg-slate-800/90 text-slate-200 border border-slate-700 font-medium">
+            Base Currency: GBP (£)
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- 1. Executive KPI Cards Grid -->
+    <section aria-label="Executive Key Performance Indicators">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- KPI 1: Total Portfolio Value -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Portfolio Value</span>
+            <span class="p-2 rounded-xl bg-slate-900 text-emerald-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3 text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">£379,427.31</div>
+          <div class="mt-2 flex items-center justify-between text-xs text-slate-500">
+            <span>Book Cost: <strong class="text-slate-700 font-semibold">£330,506.91</strong></span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium">53 Holdings</span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Invested Assets (Ex-Cash) -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Invested Assets (Ex-Cash)</span>
+            <span class="p-2 rounded-xl bg-blue-50 text-blue-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3 text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">£261,495.89</div>
+          <div class="mt-2 flex items-center justify-between text-xs text-slate-500">
+            <span><strong class="text-blue-700 font-semibold">68.9%</strong> of total portfolio</span>
+            <span class="text-slate-400">43 Invested Positions</span>
+          </div>
+        </div>
+
+        <!-- KPI 3: Total Cash & Savings -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Cash &amp; Savings</span>
+            <span class="p-2 rounded-xl bg-amber-50 text-amber-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3 text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">£117,931.42</div>
+          <div class="mt-2 flex items-center justify-between text-xs text-slate-500">
+            <span><strong class="text-amber-700 font-semibold">31.1%</strong> of total</span>
+            <span class="text-slate-500">ISAs, Notice &amp; Fixed</span>
+          </div>
+        </div>
+
+        <!-- KPI 4: Overall Net Profit / Gain -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-200/90 hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overall Net Profit / Gain</span>
+            <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3 text-2xl sm:text-3xl font-bold text-emerald-600 tabular-nums">+£48,920.40</div>
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-semibold">
+              +14.80% overall gain
+            </span>
+            <span class="text-slate-400">Unrealised Capital Gain</span>
+          </div>
+        </div>
+
+        <!-- KPI 5: ii Accounts Net Profit -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-emerald-200/90 hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">ii Accounts Net Profit</span>
+            <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3 text-2xl sm:text-3xl font-bold text-emerald-600 tabular-nums">+£49,088.68</div>
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-semibold">
+              +91.99% gain
+            </span>
+            <span class="text-slate-400">ii ISA &amp; ii GIA Combined</span>
+          </div>
+        </div>
+
+        <!-- KPI 6: Tax-Sheltered Ratio -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tax-Sheltered Ratio</span>
+            <span class="p-2 rounded-xl bg-teal-50 text-teal-600">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-3 text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">91.28%</div>
+          <div class="mt-2 flex items-center justify-between text-xs text-slate-500">
+            <span>Sheltered: <strong class="text-teal-700 font-semibold">£346,324.57</strong></span>
+            <span>GIA: <strong class="text-slate-700 font-semibold">£33,102.74</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Allocation & Geographic Charts Section -->
+    <section aria-label="Portfolio Allocation and Geographic Charts" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      
+      <!-- Chart 1: Tax Wrapper Diversification -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Tax Wrapper Diversification</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Distribution across tax-advantaged &amp; taxable accounts</p>
+            </div>
+            <button id="toggleWrapperChartType" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              Bar View
+            </button>
+          </div>
+          <div class="relative h-56 mt-4">
+            <canvas id="wrapperChart"></canvas>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 font-medium text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-[#1e3a8a]"></span>Pension (11)</span>
+            <span class="tabular-nums font-semibold text-slate-900">£123,835.92 <span class="text-slate-400 font-normal">(32.64%)</span></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 font-medium text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-[#10b981]"></span>ISA (19)</span>
+            <span class="tabular-nums font-semibold text-slate-900">£104,557.23 <span class="text-emerald-600 font-medium">(+£39.7k)</span></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 font-medium text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span>Cash Savings (8)</span>
+            <span class="tabular-nums font-semibold text-slate-900">£83,031.42 <span class="text-slate-400 font-normal">(21.88%)</span></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 font-medium text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-[#06b6d4]"></span>Cash ISA (2)</span>
+            <span class="tabular-nums font-semibold text-slate-900">£34,900.00 <span class="text-slate-400 font-normal">(9.20%)</span></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 font-medium text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-[#6366f1]"></span>GIA (13)</span>
+            <span class="tabular-nums font-semibold text-slate-900">£33,102.74 <span class="text-emerald-600 font-medium">(+£9.2k)</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart 2: Asset Class Allocation -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Asset Class Allocation</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Portfolio breakdown by underlying asset category</p>
+            </div>
+            <button id="toggleAssetChartType" type="button" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              Bar View
+            </button>
+          </div>
+          <div class="relative h-56 mt-4">
+            <canvas id="assetChart"></canvas>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-100 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 font-medium text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-[#2563eb]"></span>Equities (37)</span>
+            <span class="tabular-nums font-semibold text-slate-900">£230,194.61 <span class="text-emerald-600 font-medium">(+£39.7k)</span></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 font-medium text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-[#f59e0b]"></span>Cash (10)</span>
+            <span class="tabular-nums font-semibold text-slate-900">£117,931.42 <span class="text-slate-400 font-normal">(31.08%)</span></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 font-medium text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-[#8b5cf6]"></span>Multi-Asset (2)</span>
+            <span class="tabular-nums font-semibold text-slate-900">£18,482.03 <span class="text-emerald-600 font-medium">(+£8.9k)</span></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 font-medium text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-[#14b8a6]"></span>Property/REIT (2)</span>
+            <span class="tabular-nums font-semibold text-slate-900">£7,195.54 <span class="text-emerald-600 font-medium">(+£245)</span></span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="flex items-center gap-2 font-medium text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-[#64748b]"></span>Bonds/Gilts (2)</span>
+            <span class="tabular-nums font-semibold text-slate-900">£5,623.71 <span class="text-emerald-600 font-medium">(+£47)</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart 3: Look-Through Geographic Market Coverage -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-start justify-between">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Look-Through Geography</h2>
+                <p id="geoSubtitle" class="text-xs text-slate-500 mt-0.5">Invested Ex-Cash (£261,495.89)</p>
+              </div>
+            </div>
+            <!-- Toggle Pill -->
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 w-full">
+              <button id="btnGeoInvested" type="button" class="flex-1 py-1.5 px-2.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition">
+                Invested Ex-Cash (£261.5k)
+              </button>
+              <button id="btnGeoTotal" type="button" class="flex-1 py-1.5 px-2.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition">
+                Total Wealth (£379.4k)
+              </button>
+            </div>
+          </div>
+
+          <div class="relative h-52 mt-3">
+            <canvas id="geoChart"></canvas>
+          </div>
+        </div>
+
+        <div id="geoBreakdownList" class="mt-3 pt-3 border-t border-slate-100 space-y-1.5 text-xs">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Top Profit Contributors Chart & Cash Savings / Maturity Summary Cards -->
+    <section aria-label="Top Profit Contributors and Cash Savings Tracker" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Top Profit Contributors Bar Chart + Highlights -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Top Profit Contributors (£ Unrealised Gain)</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Highest absolute capital appreciation across ISA &amp; GIA</p>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold">
+              Top 8 Drivers
+            </span>
+          </div>
+
+          <!-- Horizontal Bar Chart for Top Profit Contributors -->
+          <div class="relative h-64 mt-4">
+            <canvas id="topProfitChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Quick Callout Badges -->
+        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+            <div>
+              <div class="font-semibold text-slate-900">Top % Gainer: Anglo Asian (AAZ)</div>
+              <div class="text-slate-500 mt-0.5">ISA &bull; £499.66 &rarr; £3,019.63</div>
+            </div>
+            <span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold tabular-nums">+504.34%</span>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between">
+            <div>
+              <div class="font-semibold text-slate-900">Combined Lloyds (LLOY)</div>
+              <div class="text-slate-500 mt-0.5">ISA + GIA &bull; 23,305 shares</div>
+            </div>
+            <span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold tabular-nums">+£14,516.38</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cash & Savings Rate / Maturity Summary Cards -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Cash &amp; Savings Rate / Maturity Summary</h2>
+              <p class="text-xs text-slate-500 mt-0.5">All 10 Cash ISA &amp; Savings accounts (£117,931.42 total)</p>
+            </div>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-semibold">
+              10 Cash Accounts
+            </span>
+          </div>
+
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <!-- Card 1 -->
+            <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 hover:border-amber-300 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-semibold text-slate-900 truncate">NS&amp;I Guaranteed Growth Bond</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold shrink-0">Savings</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">£25,000.00</span>
+                <span class="font-semibold text-slate-700">4.07% Gross</span>
+              </div>
+              <div class="mt-1 text-[11px] text-indigo-600 font-medium">Matures: 18/02/2027</div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 hover:border-cyan-300 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-semibold text-slate-900 truncate">Halifax ISA Saver 3267</span>
+                <span class="px-1.5 py-0.5 rounded bg-cyan-100 text-cyan-800 text-[10px] font-semibold shrink-0">Cash ISA</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">£18,000.00</span>
+                <span class="font-semibold text-emerald-700">4.65% AER</span>
+              </div>
+              <div class="mt-1 text-[11px] text-slate-500">Tax-Free Variable Cash ISA</div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 hover:border-cyan-300 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-semibold text-slate-900 truncate">Nationwide 1 Yr FRCISA 9249</span>
+                <span class="px-1.5 py-0.5 rounded bg-cyan-100 text-cyan-800 text-[10px] font-semibold shrink-0">Cash ISA</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">£16,900.00</span>
+                <span class="font-semibold text-slate-700">3.80% AER</span>
+              </div>
+              <div class="mt-1 text-[11px] text-slate-500">1 Year Fixed Rate Cash ISA</div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 hover:border-amber-300 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-semibold text-slate-900 truncate">Investec 90-Day Notice 1777</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold shrink-0">Savings</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">£16,457.40</span>
+                <span class="font-semibold text-slate-700">3.93% AER</span>
+              </div>
+              <div class="mt-1 text-[11px] text-slate-500">90-Day Notice Liquidity</div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 hover:border-amber-300 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-semibold text-slate-900 truncate">Investec 1 Yr Fixed Saver</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold shrink-0">Savings</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">£13,189.69</span>
+                <span class="font-semibold text-slate-700">4.25% AER</span>
+              </div>
+              <div class="mt-1 text-[11px] text-indigo-600 font-medium">Matures: 21/01/2027</div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 hover:border-amber-300 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-semibold text-slate-900 truncate">NS&amp;I Premium Bonds</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold shrink-0">Savings</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">£10,395.00</span>
+                <span class="font-semibold text-purple-700">Tax-Free Prizes</span>
+              </div>
+              <div class="mt-1 text-[11px] text-slate-500">Instant Access Sovereign</div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 hover:border-amber-300 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-semibold text-slate-900 truncate">Investec 90-Day Notice 5313</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold shrink-0">Savings</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">£9,947.33</span>
+                <span class="font-semibold text-slate-700">3.93% AER</span>
+              </div>
+              <div class="mt-1 text-[11px] text-slate-500">90-Day Notice Liquidity</div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 hover:border-amber-300 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-semibold text-slate-900 truncate">RBS Digital Saver</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold shrink-0">Savings</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">£5,092.00</span>
+                <span class="font-semibold text-emerald-700">5.06% Gross</span>
+              </div>
+              <div class="mt-1 text-[11px] text-slate-500">High-Yield Instant Access</div>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 hover:border-amber-300 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-semibold text-slate-900 truncate">Lloyds Monthly Saver</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold shrink-0">Savings</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">£1,750.00</span>
+                <span class="font-semibold text-emerald-700">5.25%</span>
+              </div>
+              <div class="mt-1 text-[11px] text-slate-500">Regular Saver (£250/mo)</div>
+            </div>
+
+            <!-- Card 10 -->
+            <div class="p-3 rounded-xl bg-slate-50/90 border border-slate-200/70 hover:border-amber-300 transition">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-semibold text-slate-900 truncate">Nationwide Flex Regular Saver 7</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold shrink-0">Savings</span>
+              </div>
+              <div class="mt-1.5 flex items-baseline justify-between">
+                <span class="text-sm font-bold text-slate-900 tabular-nums">£1,200.00</span>
+                <span class="font-semibold text-emerald-700">6.50%</span>
+              </div>
+              <div class="mt-1 text-[11px] text-slate-500">Regular Saver (£200/mo)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-slate-500">Cash ISA: <strong class="text-slate-800">£34,900.00</strong> &bull; Cash Savings: <strong class="text-slate-800">£83,031.42</strong></span>
+          <span class="font-bold text-slate-900 tabular-nums">Total Cash: £117,931.42</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Full Interactive All-Holdings Table (All 53 Holdings) -->
+    <section aria-label="Full Interactive All-Holdings Table" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+      <!-- Header & Filter Controls -->
+      <div class="p-5 sm:p-6 border-b border-slate-200 bg-slate-50/60">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">All Holdings &amp; Live Valuation Ledger</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Complete 53-position master tracker &bull; Click any column header to sort &bull; Totals dynamically recalculate
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="visibleCountBadge" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
+              Showing 53 of 53 holdings
+            </span>
+            <button id="resetFiltersBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium border border-slate-300 transition">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Dropdown Filters -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Search Input -->
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </span>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search ticker, name, notes..."
+              class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
+            />
+          </div>
+
+          <!-- Tax Wrapper Filter -->
+          <div>
+            <select id="wrapperFilter" aria-label="Filter by Tax Wrapper" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+              <option value="ALL">Tax Wrapper: All (53)</option>
+              <option value="Pension">Pension (11)</option>
+              <option value="ISA">ISA (19)</option>
+              <option value="Cash ISA">Cash ISA (2)</option>
+              <option value="Cash Savings">Cash Savings (8)</option>
+              <option value="GIA">GIA (13)</option>
+            </select>
+          </div>
+
+          <!-- Asset Class Filter -->
+          <div>
+            <select id="assetFilter" aria-label="Filter by Asset Class" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+              <option value="ALL">Asset Class: All (53)</option>
+              <option value="Equities">Equities (37)</option>
+              <option value="Cash">Cash (10)</option>
+              <option value="Multi-Asset">Multi-Asset (2)</option>
+              <option value="Property/REIT">Property/REIT (2)</option>
+              <option value="Bonds/Gilts">Bonds/Gilts (2)</option>
+            </select>
+          </div>
+
+          <!-- Account Filter -->
+          <div>
+            <select id="accountFilter" aria-label="Filter by Account" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+              <option value="ALL">Account: All Accounts</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Responsive Scrollable Table -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-100/90 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px] select-none">
+              <th data-sort="account" class="py-3 px-3 font-semibold cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Account <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="wrapper" class="py-3 px-3 font-semibold cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Wrapper <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="assetClass" class="py-3 px-3 font-semibold cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Asset Class <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="ticker" class="py-3 px-3 font-semibold cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Ticker <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="name" class="py-3 px-3 font-semibold cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Holding Name <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="qty" class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Units/Qty <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="buyPrice" class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Buy Price <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="livePrice" class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Live Price <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="bookCost" class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Book Cost <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="value" class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Today's Value <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="pl" class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Profit / Loss <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="plPct" class="py-3 px-3 font-semibold text-right cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                P/L (%) <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="notes" class="py-3 px-3 font-semibold cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Rate / Notes <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+              <th data-sort="geoBadge" class="py-3 px-3 font-semibold cursor-pointer hover:text-emerald-700 whitespace-nowrap">
+                Geography <span class="sort-indicator text-slate-400">⇅</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="holdingsTableBody" class="divide-y divide-slate-100">
+            <!-- Rows populated dynamically via JS -->
+          </tbody>
+          <tfoot>
+            <tr class="bg-slate-900 text-white font-semibold text-xs border-t-2 border-slate-700">
+              <td colspan="8" class="py-3.5 px-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span>Filtered Totals</span>
+                  <span id="footerCountPill" class="px-2 py-0.5 rounded bg-white/15 text-emerald-300 text-[11px]">53 Holdings</span>
+                </div>
+              </td>
+              <td id="footerBookCost" class="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">£330,506.91</td>
+              <td id="footerTodayValue" class="py-3.5 px-3 text-right tabular-nums whitespace-nowrap">£379,427.31</td>
+              <td id="footerPL" class="py-3.5 px-3 text-right tabular-nums whitespace-nowrap text-emerald-400">+£48,920.40</td>
+              <td id="footerPLPct" class="py-3.5 px-3 text-right tabular-nums whitespace-nowrap text-emerald-400">+14.80%</td>
+              <td colspan="2" class="py-3.5 px-3 text-right text-[11px] text-slate-300 font-normal">
+                100% Reconciled
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8 text-center text-xs text-slate-400">
+    UK Portfolio &amp; Savings Tracker (Master) &bull; Interactive Wealth Management Dashboard
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. MASTER DATASET (All 53 Exact Holdings Recalculated)
+    // =========================================================================
+    const HOLDINGS_DATA = [
+      { id: 1, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "AUSC", name: "Aberdeen UK Smaller Cos Growth Trust", qty: 939, buyPrice: 4.75, livePrice: 5.08, bookCost: 4460.25, value: 4770.12, pl: 309.87, plPct: 6.95, notes: "LSE Trust", geoBadge: "UK 100%" },
+      { id: 2, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "AUTO", name: "Autotrader Group", qty: 208, buyPrice: 4.88, livePrice: 5.81, bookCost: 1015.46, value: 1209.31, pl: 193.86, plPct: 19.09, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 3, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "COA", name: "Coats Group", qty: 1356, buyPrice: 0.50, livePrice: 0.70, bookCost: 678.00, value: 945.13, pl: 267.13, plPct: 39.40, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 4, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "JET2", name: "Jet2 Ordinary Shares", qty: 586, buyPrice: 11.17, livePrice: 14.00, bookCost: 6545.62, value: 8204.00, pl: 1658.38, plPct: 25.34, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 5, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "LLOY", name: "Lloyds Banking Group", qty: 5695, buyPrice: 0.26, livePrice: 0.90, bookCost: 1457.92, value: 5130.06, pl: 3672.14, plPct: 251.88, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 6, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "MKS", name: "Marks & Spencer Group", qty: 340, buyPrice: 3.86, livePrice: 4.28, bookCost: 1312.40, value: 1454.86, pl: 142.46, plPct: 10.85, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 7, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "MCG", name: "Mobico Group", qty: 2716, buyPrice: 0.27, livePrice: 0.45, bookCost: 733.32, value: 1216.50, pl: 483.18, plPct: 65.89, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 8, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "NWG", name: "NatWest Group", qty: 580, buyPrice: 1.74, livePrice: 5.74, bookCost: 1009.20, value: 3330.36, pl: 2321.16, plPct: 230.00, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 9, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "ANT", name: "Anthropic", qty: 21, buyPrice: 83.00, livePrice: 116.14, bookCost: 1743.00, value: 2438.94, pl: 695.94, plPct: 39.93, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 10, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "TND", name: "Tandem Group", qty: 173, buyPrice: 2.89, livePrice: 1.61, bookCost: 499.97, value: 278.53, pl: -221.44, plPct: -44.29, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 11, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "VEL", name: "Velocity Composites", qty: 2799, buyPrice: 0.53, livePrice: 0.11, bookCost: 1483.47, value: 320.49, pl: -1162.98, plPct: -78.40, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 12, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "WOSG", name: "Watches of Switzerland Group", qty: 258, buyPrice: 3.87, livePrice: 7.13, bookCost: 998.46, value: 1838.25, pl: 839.79, plPct: 84.11, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 13, account: "ii Trading Account (GIA)", wrapper: "GIA", assetClass: "Equities", ticker: "BTRW", name: "Barrett Redrow plc", qty: 687, buyPrice: 2.90, livePrice: 2.86, bookCost: 1992.30, value: 1966.19, pl: -26.11, plPct: -1.31, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 14, account: "ii Stocks & Shares ISA", wrapper: "ISA", assetClass: "Equities", ticker: "AAZ", name: "Anglo Asian Mining", qty: 986, buyPrice: 0.51, livePrice: 3.06, bookCost: 499.66, value: 3019.63, pl: 2519.96, plPct: 504.34, notes: "LSE Equity", geoBadge: "EM 100%" },
+      { id: 15, account: "ii Stocks & Shares ISA", wrapper: "ISA", assetClass: "Equities", ticker: "GB00B64W4Q70", name: "BNPP AM UK Mid Cap Acc", qty: 2232, buyPrice: 2.73, livePrice: 3.35, bookCost: 6101.53, value: 7468.27, pl: 1366.74, plPct: 22.40, notes: "OEIC Fund", geoBadge: "UK 100%" },
+      { id: 16, account: "ii Stocks & Shares ISA", wrapper: "ISA", assetClass: "Equities", ticker: "COA", name: "Coats Group", qty: 621, buyPrice: 0.96, livePrice: 0.70, bookCost: 596.16, value: 432.84, pl: -163.32, plPct: -27.40, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 17, account: "ii Stocks & Shares ISA", wrapper: "ISA", assetClass: "Equities", ticker: "EXPN", name: "Experian", qty: 35, buyPrice: 28.28, livePrice: 32.24, bookCost: 989.80, value: 1128.40, pl: 138.60, plPct: 14.00, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 18, account: "ii Stocks & Shares ISA", wrapper: "ISA", assetClass: "Equities", ticker: "B80QFR5", name: "HSBC FTSE 100 Index Accumulation C", qty: 4521.28, buyPrice: 1.28, livePrice: 4.57, bookCost: 5778.20, value: 20677.62, pl: 14899.43, plPct: 257.86, notes: "OEIC Fund", geoBadge: "UK 100%" },
+      { id: 19, account: "ii Stocks & Shares ISA", wrapper: "ISA", assetClass: "Equities", ticker: "JAM", name: "JPMorgan American Ord", qty: 42, buyPrice: 11.21, livePrice: 11.74, bookCost: 470.82, value: 493.08, pl: 22.26, plPct: 4.73, notes: "LSE Trust", geoBadge: "US 100%" },
+      { id: 20, account: "ii Stocks & Shares ISA", wrapper: "ISA", assetClass: "Equities", ticker: "LLOY", name: "Lloyds Banking Group", qty: 17610, buyPrice: 0.29, livePrice: 0.90, bookCost: 5018.85, value: 15863.09, pl: 10844.24, plPct: 216.07, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 21, account: "ii Stocks & Shares ISA", wrapper: "ISA", assetClass: "Equities", ticker: "MKS", name: "Marks & Spencer Group", qty: 218, buyPrice: 3.65, livePrice: 4.28, bookCost: 795.70, value: 932.82, pl: 137.12, plPct: 17.23, notes: "LSE Equity", geoBadge: "UK 100%" },
+      { id: 22, account: "ii Stocks & Shares ISA", wrapper: "ISA", assetClass: "Equities", ticker: "MRC", name: "Mercantile Ord", qty: 1863, buyPrice: 2.24, livePrice: 2.76, bookCost: 4173.12, value: 5139.27, pl: 966.15, plPct: 23.15, notes: "LSE Trust", geoBadge: "UK 100%" },
+      { id: 23, account: "ii Stocks & Shares ISA", wrapper: "ISA", assetClass: "Property/REIT", ticker: "SGRO", name: "Segro", qty: 111, buyPrice: 7.15, livePrice: 9.36, bookCost: 793.65, value: 1038.52, pl: 244.87, plPct: 30.85, notes: "LSE REIT", geoBadge: "UK 65%, Europe 35%" },
+      { id: 24, account: "ii Stocks & Shares ISA", wrapper: "ISA", assetClass: "Equities", ticker: "SAGA", name: "Saga Shares (5 shares est.)", qty: 5, buyPrice: 8.60, livePrice: 9.42, bookCost: 43.00, value: 47.11, pl: 4.11, plPct: 9.55, notes: "Post-consolidation", geoBadge: "UK 100%" },
+      { id: 25, account: "ii Stocks & Shares ISA", wrapper: "ISA", assetClass: "Multi-Asset", ticker: "GB0005655435", name: "WS Isio Worldwide Managed Fund Acc", qty: 1023.5, buyPrice: 4.08, livePrice: 12.81, bookCost: 4175.88, value: 13111.04, pl: 8935.16, plPct: 213.97, notes: "Global Multi-Asset", geoBadge: "UK 4%, US 46%, Europe 14%, EM 12%, Japan 7%, Other 17%" },
+      { id: 26, account: "Lloyds Share Dealing ISA", wrapper: "ISA", assetClass: "Equities", ticker: "EMIM", name: "iShares Core MSCI EM IMI UCITS ETF", qty: 112, buyPrice: 37.39, livePrice: 35.97, bookCost: 4187.68, value: 4028.64, pl: -159.04, plPct: -3.80, notes: "LSE ETF (GBP)", geoBadge: "EM 100%" },
+      { id: 27, account: "Lloyds Share Dealing ISA", wrapper: "ISA", assetClass: "Equities", ticker: "VHYL", name: "Vanguard FTSE All-World High Div Yield", qty: 72, buyPrice: 68.58, livePrice: 68.06, bookCost: 4937.76, value: 4900.32, pl: -37.44, plPct: -0.76, notes: "LSE ETF (GBP)", geoBadge: "UK 10%, US 44%, Europe 22%, EM 16%, Japan 8%" },
+      { id: 28, account: "Lloyds Share Dealing ISA", wrapper: "ISA", assetClass: "Bonds/Gilts", ticker: "VGVA", name: "Vanguard U.K. Gilt UCITS ETF (Acc)", qty: 165, buyPrice: 20.69, livePrice: 20.98, bookCost: 3414.35, value: 3461.70, pl: 47.36, plPct: 1.39, notes: "LSE ETF (GBP)", geoBadge: "UK 100%" },
+      { id: 29, account: "Lloyds Share Dealing ISA", wrapper: "ISA", assetClass: "Equities", ticker: "VXUS", name: "Vanguard FTSE All-World Ex-US UCITS ETF", qty: 1160, buyPrice: 3.44, livePrice: 3.47, bookCost: 3990.40, value: 4025.20, pl: 34.80, plPct: 0.87, notes: "LSE ETF (GBP)", geoBadge: "UK 10%, US 9%, Europe 38%, EM 27%, Japan 16%" },
+      { id: 30, account: "Lloyds Share Dealing ISA", wrapper: "ISA", assetClass: "Equities", ticker: "VUAG", name: "Vanguard S&P 500 UCITS ETF (Acc)", qty: 65, buyPrice: 106.81, livePrice: 105.98, bookCost: 6942.65, value: 6888.70, pl: -53.95, plPct: -0.78, notes: "LSE ETF (GBP)", geoBadge: "US 100%" },
+      { id: 31, account: "Halifax ISA Investor", wrapper: "ISA", assetClass: "Equities", ticker: "HFX-INTL", name: "Halifax International Growth Fund", qty: 6924, buyPrice: 1.00, livePrice: 1.00, bookCost: 6924.00, value: 6924.00, pl: 0.00, plPct: 0.00, notes: "OEIC Fund", geoBadge: "UK 4%, US 62%, Europe 16%, EM 10%, Japan 8%" },
+      { id: 32, account: "Halifax ISA Investor", wrapper: "ISA", assetClass: "Equities", ticker: "HFX-UK", name: "Halifax UK Equity Tracker Fund", qty: 4977, buyPrice: 1.00, livePrice: 1.00, bookCost: 4977.00, value: 4977.00, pl: 0.00, plPct: 0.00, notes: "OEIC Fund", geoBadge: "UK 100%" },
+      { id: 33, account: "Halifax ISA Saver 3267", wrapper: "Cash ISA", assetClass: "Cash", ticker: "CASH-HFX", name: "Halifax ISA Saver (4.65%)", qty: 18000, buyPrice: 1.00, livePrice: 1.00, bookCost: 18000.00, value: 18000.00, pl: 0.00, plPct: 0.00, notes: "4.65% AER", geoBadge: "UK 100%" },
+      { id: 34, account: "Nationwide 1 Yr FRCISA 9249", wrapper: "Cash ISA", assetClass: "Cash", ticker: "CASH-NW2", name: "Nationwide 1 Yr Fixed Rate Cash ISA (3.80%)", qty: 16900, buyPrice: 1.00, livePrice: 1.00, bookCost: 16900.00, value: 16900.00, pl: 0.00, plPct: 0.00, notes: "3.80% AER", geoBadge: "UK 100%" },
+      { id: 35, account: "Investec 1 Yr Fixed Saver", wrapper: "Cash Savings", assetClass: "Cash", ticker: "CASH-INV1", name: "Investec 1 Yr Fixed (4.25%, Mat 21/01/27)", qty: 13189.69, buyPrice: 1.00, livePrice: 1.00, bookCost: 13189.69, value: 13189.69, pl: 0.00, plPct: 0.00, notes: "4.25% AER", geoBadge: "UK 100%" },
+      { id: 36, account: "Investec 90d Notice 5313", wrapper: "Cash Savings", assetClass: "Cash", ticker: "CASH-INV2", name: "Investec 90-Day Notice 5313 (3.93%)", qty: 9947.33, buyPrice: 1.00, livePrice: 1.00, bookCost: 9947.33, value: 9947.33, pl: 0.00, plPct: 0.00, notes: "3.93% AER", geoBadge: "UK 100%" },
+      { id: 37, account: "Investec 90d Notice 1777", wrapper: "Cash Savings", assetClass: "Cash", ticker: "CASH-INV3", name: "Investec 90-Day Notice 1777 (3.93%)", qty: 16457.4, buyPrice: 1.00, livePrice: 1.00, bookCost: 16457.40, value: 16457.40, pl: 0.00, plPct: 0.00, notes: "3.93% AER", geoBadge: "UK 100%" },
+      { id: 38, account: "Nationwide Flex Regular Saver 7", wrapper: "Cash Savings", assetClass: "Cash", ticker: "CASH-NW1", name: "Nationwide Flex Regular Saver 7 (6.50%)", qty: 1200, buyPrice: 1.00, livePrice: 1.00, bookCost: 1200.00, value: 1200.00, pl: 0.00, plPct: 0.00, notes: "6.50% (£200/mo)", geoBadge: "UK 100%" },
+      { id: 39, account: "RBS Digital Saver", wrapper: "Cash Savings", assetClass: "Cash", ticker: "CASH-RBS", name: "RBS Digital Saver (5.06%)", qty: 5092, buyPrice: 1.00, livePrice: 1.00, bookCost: 5092.00, value: 5092.00, pl: 0.00, plPct: 0.00, notes: "5.06% Gross", geoBadge: "UK 100%" },
+      { id: 40, account: "Lloyds Monthly Saver", wrapper: "Cash Savings", assetClass: "Cash", ticker: "CASH-LLOY", name: "Lloyds Monthly Saver (5.25%)", qty: 1750, buyPrice: 1.00, livePrice: 1.00, bookCost: 1750.00, value: 1750.00, pl: 0.00, plPct: 0.00, notes: "5.25% (£250/mo)", geoBadge: "UK 100%" },
+      { id: 41, account: "NS&I Guaranteed Growth Bond", wrapper: "Cash Savings", assetClass: "Cash", ticker: "CASH-NSI", name: "NS&I Guaranteed Growth Bond (4.07%, Mat 18/02/27)", qty: 25000, buyPrice: 1.00, livePrice: 1.00, bookCost: 25000.00, value: 25000.00, pl: 0.00, plPct: 0.00, notes: "4.07% Gross", geoBadge: "UK 100%" },
+      { id: 42, account: "NS&I Premium Bonds", wrapper: "Cash Savings", assetClass: "Cash", ticker: "CASH-PB", name: "NS&I Premium Bonds", qty: 10395, buyPrice: 1.00, livePrice: 1.00, bookCost: 10395.00, value: 10395.00, pl: 0.00, plPct: 0.00, notes: "Tax-Free Prizes", geoBadge: "UK 100%" },
+      { id: 43, account: "Scottish Widows Pension", wrapper: "Pension", assetClass: "Equities", ticker: "SW-UK", name: "Halifax UK FTSE All Share", qty: 5139, buyPrice: 3.65, livePrice: 3.65, bookCost: 18776.88, value: 18776.88, pl: 0.00, plPct: 0.00, notes: "Pension Fund", geoBadge: "UK 100%" },
+      { id: 44, account: "Scottish Widows Pension", wrapper: "Pension", assetClass: "Equities", ticker: "SW-INT2", name: "Halifax International Growth 2", qty: 1606.8, buyPrice: 5.26, livePrice: 5.26, bookCost: 8445.02, value: 8445.02, pl: 0.00, plPct: 0.00, notes: "Pension Fund", geoBadge: "UK 4%, US 62%, Europe 16%, EM 10%, Japan 8%" },
+      { id: 45, account: "Scottish Widows Pension", wrapper: "Pension", assetClass: "Bonds/Gilts", ticker: "SW-GILT", name: "Halifax Gilts & Fixed Interest", qty: 1609, buyPrice: 1.34, livePrice: 1.34, bookCost: 2162.01, value: 2162.01, pl: 0.00, plPct: 0.00, notes: "Pension Fund", geoBadge: "UK 100%" },
+      { id: 46, account: "Scottish Widows Pension", wrapper: "Pension", assetClass: "Equities", ticker: "SW-INT1", name: "Halifax International Growth", qty: 4948, buyPrice: 6.70, livePrice: 6.70, bookCost: 33165.95, value: 33165.95, pl: 0.00, plPct: 0.00, notes: "Pension Fund", geoBadge: "UK 4%, US 62%, Europe 16%, EM 10%, Japan 8%" },
+      { id: 47, account: "Scottish Widows Pension", wrapper: "Pension", assetClass: "Equities", ticker: "SW-EQ5", name: "Halifax Equity Tracker 5", qty: 3488, buyPrice: 3.39, livePrice: 3.39, bookCost: 11819.09, value: 11819.09, pl: 0.00, plPct: 0.00, notes: "Pension Fund", geoBadge: "UK 15%, US 55%, Europe 15%, EM 7%, Japan 8%" },
+      { id: 48, account: "JAB Pensions", wrapper: "Pension", assetClass: "Multi-Asset", ticker: "JAB-MGD", name: "JAB Managed Fund", qty: 220.53, buyPrice: 24.36, livePrice: 24.36, bookCost: 5371.00, value: 5371.00, pl: 0.00, plPct: 0.00, notes: "Pension Fund", geoBadge: "UK 35%, US 35%, Europe 15%, EM 10%, Japan 5%" },
+      { id: 49, account: "JAB Pensions", wrapper: "Pension", assetClass: "Equities", ticker: "JAB-UK", name: "JAB UK All Share Tracker", qty: 1265.3, buyPrice: 4.06, livePrice: 4.06, bookCost: 5133.95, value: 5133.95, pl: 0.00, plPct: 0.00, notes: "Pension Fund", geoBadge: "UK 100%" },
+      { id: 50, account: "JAB Pensions", wrapper: "Pension", assetClass: "Equities", ticker: "JAB-US", name: "JAB US Equity", qty: 92, buyPrice: 52.04, livePrice: 52.04, bookCost: 4788.00, value: 4788.00, pl: 0.00, plPct: 0.00, notes: "Pension Fund", geoBadge: "US 100%" },
+      { id: 51, account: "Aviva Pension", wrapper: "Pension", assetClass: "Equities", ticker: "AVV-EUR", name: "Aviva European Equity S2", qty: 397.72, buyPrice: 38.77, livePrice: 38.77, bookCost: 15420.00, value: 15420.00, pl: 0.00, plPct: 0.00, notes: "Pension Fund", geoBadge: "Europe 100%" },
+      { id: 52, account: "Aviva Pension", wrapper: "Pension", assetClass: "Equities", ticker: "AVV-UK", name: "Aviva UK Equity", qty: 501, buyPrice: 25.14, livePrice: 25.14, bookCost: 12596.99, value: 12596.99, pl: 0.00, plPct: 0.00, notes: "Pension Fund", geoBadge: "UK 100%" },
+      { id: 53, account: "Aviva Pension", wrapper: "Pension", assetClass: "Property/REIT", ticker: "AVV-PROP", name: "Aviva Property S2", qty: 503, buyPrice: 12.24, livePrice: 12.24, bookCost: 6157.02, value: 6157.02, pl: 0.00, plPct: 0.00, notes: "Pension Fund", geoBadge: "UK 85%, Europe 15%" }
+    ];
+
+    // =========================================================================
+    // 2. FORMATTING HELPERS
+    // =========================================================================
+    const fmtGBP = (val) => {
+      const sign = val < 0 ? '-' : '';
+      return `${sign}£${Math.abs(val).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    };
+
+    const fmtSignedGBP = (val) => {
+      if (Math.abs(val) < 0.005) return '£0.00';
+      const sign = val > 0 ? '+' : '-';
+      return `${sign}£${Math.abs(val).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    };
+
+    const fmtPct = (val) => {
+      if (Math.abs(val) < 0.005) return '0.00%';
+      const sign = val > 0 ? '+' : '-';
+      return `${sign}${Math.abs(val).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+    };
+
+    const fmtQty = (val) => {
+      return Number.isInteger(val)
+        ? val.toLocaleString('en-GB')
+        : val.toLocaleString('en-GB', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+    };
+
+    // =========================================================================
+    // 3. INTERACTIVE CHART.JS INITIALIZATION
+    // =========================================================================
+    Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+    Chart.defaults.color = '#475569';
+
+    // 3A. Tax Wrapper Diversification Chart
+    const wrapperLabels = ['Pension', 'ISA', 'Cash Savings', 'Cash ISA', 'GIA'];
+    const wrapperValues = [123835.92, 104557.23, 83031.42, 34900.00, 33102.74];
+    const wrapperColors = ['#1e3a8a', '#10b981', '#f59e0b', '#06b6d4', '#6366f1'];
+    let wrapperChartType = 'doughnut';
+
+    const wrapperCtx = document.getElementById('wrapperChart').getContext('2d');
+    let wrapperChart = new Chart(wrapperCtx, {
+      type: wrapperChartType,
+      data: {
+        labels: wrapperLabels,
+        datasets: [{
+          data: wrapperValues,
+          backgroundColor: wrapperColors,
+          borderWidth: 2,
+          borderColor: '#ffffff',
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '64%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const val = ctx.parsed;
+                const pct = ((val / 379427.31) * 100).toFixed(2);
+                return ` ${ctx.label}: ${fmtGBP(val)} (${pct}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    document.getElementById('toggleWrapperChartType').addEventListener('click', (e) => {
+      wrapperChartType = wrapperChartType === 'doughnut' ? 'bar' : 'doughnut';
+      e.target.textContent = wrapperChartType === 'doughnut' ? 'Bar View' : 'Donut View';
+      wrapperChart.destroy();
+      wrapperChart = new Chart(wrapperCtx, {
+        type: wrapperChartType,
+        data: {
+          labels: wrapperLabels,
+          datasets: [{
+            label: "Today's Value (£)",
+            data: wrapperValues,
+            backgroundColor: wrapperColors,
+            borderRadius: wrapperChartType === 'bar' ? 6 : 0,
+            borderWidth: wrapperChartType === 'doughnut' ? 2 : 0,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: wrapperChartType === 'doughnut' ? '64%' : undefined,
+          scales: wrapperChartType === 'bar' ? {
+            y: {
+              beginAtZero: true,
+              ticks: { callback: (v) => '£' + (v / 1000) + 'k', font: { size: 10 } },
+              grid: { color: '#f1f5f9' }
+            },
+            x: { ticks: { font: { size: 10 } }, grid: { display: false } }
+          } : undefined,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const val = wrapperChartType === 'bar' ? ctx.parsed.y : ctx.parsed;
+                  const pct = ((val / 379427.31) * 100).toFixed(2);
+                  return ` ${ctx.label}: ${fmtGBP(val)} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    });
+
+    // 3B. Asset Class Allocation Chart
+    const assetLabels = ['Equities', 'Cash', 'Multi-Asset', 'Property/REIT', 'Bonds/Gilts'];
+    const assetValues = [230194.61, 117931.42, 18482.03, 7195.54, 5623.71];
+    const assetColors = ['#2563eb', '#f59e0b', '#8b5cf6', '#14b8a6', '#64748b'];
+    let assetChartType = 'doughnut';
+
+    const assetCtx = document.getElementById('assetChart').getContext('2d');
+    let assetChart = new Chart(assetCtx, {
+      type: assetChartType,
+      data: {
+        labels: assetLabels,
+        datasets: [{
+          data: assetValues,
+          backgroundColor: assetColors,
+          borderWidth: 2,
+          borderColor: '#ffffff',
+          hoverOffset: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '64%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const val = ctx.parsed;
+                const pct = ((val / 379427.31) * 100).toFixed(2);
+                return ` ${ctx.label}: ${fmtGBP(val)} (${pct}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    document.getElementById('toggleAssetChartType').addEventListener('click', (e) => {
+      assetChartType = assetChartType === 'doughnut' ? 'bar' : 'doughnut';
+      e.target.textContent = assetChartType === 'doughnut' ? 'Bar View' : 'Donut View';
+      assetChart.destroy();
+      assetChart = new Chart(assetCtx, {
+        type: assetChartType,
+        data: {
+          labels: assetLabels,
+          datasets: [{
+            label: "Today's Value (£)",
+            data: assetValues,
+            backgroundColor: assetColors,
+            borderRadius: assetChartType === 'bar' ? 6 : 0,
+            borderWidth: assetChartType === 'doughnut' ? 2 : 0,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: assetChartType === 'doughnut' ? '64%' : undefined,
+          scales: assetChartType === 'bar' ? {
+            y: {
+              beginAtZero: true,
+              ticks: { callback: (v) => '£' + (v / 1000) + 'k', font: { size: 10 } },
+              grid: { color: '#f1f5f9' }
+            },
+            x: { ticks: { font: { size: 10 } }, grid: { display: false } }
+          } : undefined,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const val = assetChartType === 'bar' ? ctx.parsed.y : ctx.parsed;
+                  const pct = ((val / 379427.31) * 100).toFixed(2);
+                  return ` ${ctx.label}: ${fmtGBP(val)} (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    });
+
+    // 3C. Look-Through Geographic Market Coverage Chart (with Toggle)
+    const GEO_MODES = {
+      invested: {
+        subtitle: 'Invested Ex-Cash (£261,495.89)',
+        total: 261495.89,
+        items: [
+          { region: 'United Kingdom', value: 144820.30, pct: 55.38, color: '#1e40af' },
+          { region: 'United States', value: 59191.30, pct: 22.64, color: '#0ea5e9' },
+          { region: 'Europe ex-UK', value: 31494.34, pct: 12.04, color: '#10b981' },
+          { region: 'Emerging Markets', value: 16710.38, pct: 6.39, color: '#f59e0b' },
+          { region: 'Japan', value: 7050.70, pct: 2.70, color: '#8b5cf6' },
+          { region: 'Other / Cash & Bonds', value: 2228.88, pct: 0.85, color: '#94a3b8' }
+        ]
+      },
+      total: {
+        subtitle: 'Total Wealth Including Cash (£379,427.31)',
+        total: 379427.31,
+        items: [
+          { region: 'United Kingdom', value: 262751.72, pct: 69.25, color: '#1e40af' },
+          { region: 'United States', value: 59191.30, pct: 15.60, color: '#0ea5e9' },
+          { region: 'Europe ex-UK', value: 31494.34, pct: 8.30, color: '#10b981' },
+          { region: 'Emerging Markets', value: 16710.38, pct: 4.40, color: '#f59e0b' },
+          { region: 'Japan', value: 7050.70, pct: 1.86, color: '#8b5cf6' },
+          { region: 'Other / Cash & Bonds', value: 2228.88, pct: 0.59, color: '#94a3b8' }
+        ]
+      }
+    };
+
+    const geoCtx = document.getElementById('geoChart').getContext('2d');
+    const geoChart = new Chart(geoCtx, {
+      type: 'bar',
+      data: {
+        labels: GEO_MODES.invested.items.map(i => i.region),
+        datasets: [{
+          data: GEO_MODES.invested.items.map(i => i.value),
+          backgroundColor: GEO_MODES.invested.items.map(i => i.color),
+          borderRadius: 6,
+          barThickness: 18
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            beginAtZero: true,
+            ticks: {
+              callback: (v) => '£' + Math.round(v / 1000) + 'k',
+              font: { size: 10 }
+            },
+            grid: { color: '#f1f5f9' }
+          },
+          y: {
+            ticks: { font: { size: 10, weight: '500' } },
+            grid: { display: false }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const item = currentGeoMode.items[ctx.dataIndex];
+                return ` ${fmtGBP(item.value)} (${item.pct.toFixed(2)}%)`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    let currentGeoMode = GEO_MODES.invested;
+
+    function renderGeoBreakdown(modeKey) {
+      currentGeoMode = GEO_MODES[modeKey];
+      document.getElementById('geoSubtitle').textContent = currentGeoMode.subtitle;
+
+      geoChart.data.datasets[0].data = currentGeoMode.items.map(i => i.value);
+      geoChart.update();
+
+      const listEl = document.getElementById('geoBreakdownList');
+      listEl.innerHTML = currentGeoMode.items.map(item => `
+        <div class="flex items-center justify-between">
+          <span class="flex items-center gap-2 font-medium text-slate-700">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color:${item.color}"></span>
+            ${item.region}
+          </span>
+          <span class="tabular-nums font-semibold text-slate-900">
+            ${fmtGBP(item.value)} <span class="text-slate-400 font-normal">(${item.pct.toFixed(2)}%)</span>
+          </span>
+        </div>
+      `).join('');
+
+      const btnInvested = document.getElementById('btnGeoInvested');
+      const btnTotal = document.getElementById('btnGeoTotal');
+      if (modeKey === 'invested') {
+        btnInvested.className = 'flex-1 py-1.5 px-2.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition';
+        btnTotal.className = 'flex-1 py-1.5 px-2.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition';
+      } else {
+        btnTotal.className = 'flex-1 py-1.5 px-2.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition';
+        btnInvested.className = 'flex-1 py-1.5 px-2.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition';
+      }
+    }
+
+    document.getElementById('btnGeoInvested').addEventListener('click', () => renderGeoBreakdown('invested'));
+    document.getElementById('btnGeoTotal').addEventListener('click', () => renderGeoBreakdown('total'));
+    renderGeoBreakdown('invested');
+
+    // 3D. Top Profit Contributors Horizontal Bar Chart
+    const topProfitHoldings = [...HOLDINGS_DATA]
+      .filter(h => h.pl > 0)
+      .sort((a, b) => b.pl - a.pl)
+      .slice(0, 8);
+
+    const topProfitCtx = document.getElementById('topProfitChart').getContext('2d');
+    new Chart(topProfitCtx, {
+      type: 'bar',
+      data: {
+        labels: topProfitHoldings.map(h => `${h.ticker} (${h.wrapper})`),
+        datasets: [{
+          label: 'Unrealised Gain (£)',
+          data: topProfitHoldings.map(h => h.pl),
+          backgroundColor: topProfitHoldings.map((_, idx) => idx < 3 ? '#10b981' : '#34d399'),
+          borderRadius: 6,
+          barThickness: 18
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            beginAtZero: true,
+            ticks: {
+              callback: (v) => '+£' + (v / 1000) + 'k',
+              font: { size: 10 }
+            },
+            grid: { color: '#f1f5f9' }
+          },
+          y: {
+            ticks: { font: { size: 11, weight: '600' }, color: '#1e293b' },
+            grid: { display: false }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const h = topProfitHoldings[ctx.dataIndex];
+                return ` ${h.name}: ${fmtSignedGBP(h.pl)} (${fmtPct(h.plPct)})`;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    // =========================================================================
+    // 4. INTERACTIVE ALL-HOLDINGS TABLE (FILTER, SEARCH, SORT & DYNAMIC TOTALS)
+    // =========================================================================
+    const searchInput = document.getElementById('searchInput');
+    const wrapperFilter = document.getElementById('wrapperFilter');
+    const assetFilter = document.getElementById('assetFilter');
+    const accountFilter = document.getElementById('accountFilter');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const tbody = document.getElementById('holdingsTableBody');
+
+    // Populate unique Account dropdown options preserving order
+    const uniqueAccounts = [...new Set(HOLDINGS_DATA.map(h => h.account))];
+    uniqueAccounts.forEach(acc => {
+      const count = HOLDINGS_DATA.filter(h => h.account === acc).length;
+      const opt = document.createElement('option');
+      opt.value = acc;
+      opt.textContent = `${acc} (${count})`;
+      accountFilter.appendChild(opt);
+    });
+
+    let sortState = { key: null, direction: 'asc' };
+
+    function getWrapperBadgeClasses(wrapper) {
+      switch (wrapper) {
+        case 'ISA': return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        case 'GIA': return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+        case 'Pension': return 'bg-blue-50 text-blue-800 border-blue-200';
+        case 'Cash ISA': return 'bg-cyan-50 text-cyan-800 border-cyan-200';
+        case 'Cash Savings': return 'bg-amber-50 text-amber-800 border-amber-200';
+        default: return 'bg-slate-100 text-slate-700 border-slate-200';
+      }
+    }
+
+    function renderTable() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedWrapper = wrapperFilter.value;
+      const selectedAsset = assetFilter.value;
+      const selectedAccount = accountFilter.value;
+
+      // Filter dataset
+      let filtered = HOLDINGS_DATA.filter(item => {
+        if (selectedWrapper !== 'ALL' && item.wrapper !== selectedWrapper) return false;
+        if (selectedAsset !== 'ALL' && item.assetClass !== selectedAsset) return false;
+        if (selectedAccount !== 'ALL' && item.account !== selectedAccount) return false;
+        if (query) {
+          const haystack = `${item.account} ${item.wrapper} ${item.assetClass} ${item.ticker} ${item.name} ${item.notes} ${item.geoBadge}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      // Sort dataset if active
+      if (sortState.key) {
+        const key = sortState.key;
+        const dir = sortState.direction === 'asc' ? 1 : -1;
+        filtered = [...filtered].sort((a, b) => {
+          const valA = a[key];
+          const valB = b[key];
+          if (typeof valA === 'number' && typeof valB === 'number') {
+            return (valA - valB) * dir;
+          }
+          return String(valA).localeCompare(String(valB)) * dir;
+        });
+      }
+
+      // Render rows
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="14" class="py-10 px-4 text-center text-slate-500">
+              No holdings match your active search or filter criteria.
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = filtered.map(row => {
+          const plClass = row.pl > 0.004
+            ? 'text-emerald-600 font-semibold'
+            : row.pl < -0.004
+              ? 'text-rose-600 font-semibold'
+              : 'text-slate-500';
+
+          const plBadgeClass = row.pl > 0.004
+            ? 'bg-emerald-50 text-emerald-700'
+            : row.pl < -0.004
+              ? 'bg-rose-50 text-rose-700'
+              : 'bg-slate-100 text-slate-600';
+
+          return `
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 px-3 font-medium text-slate-800 whitespace-nowrap">${row.account}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold border ${getWrapperBadgeClasses(row.wrapper)}">
+                  ${row.wrapper}
+                </span>
+              </td>
+              <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${row.assetClass}</td>
+              <td class="py-2.5 px-3 font-mono text-[11px] font-semibold text-emerald-800 whitespace-nowrap">${row.ticker}</td>
+              <td class="py-2.5 px-3 font-medium text-slate-900 min-w-[200px]">${row.name}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums text-slate-700 whitespace-nowrap">${fmtQty(row.qty)}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums text-slate-600 whitespace-nowrap">${fmtGBP(row.buyPrice)}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums text-slate-800 font-medium whitespace-nowrap">${fmtGBP(row.livePrice)}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums text-slate-700 whitespace-nowrap">${fmtGBP(row.bookCost)}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums font-bold text-slate-900 whitespace-nowrap">${fmtGBP(row.value)}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap ${plClass}">${fmtSignedGBP(row.pl)}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums whitespace-nowrap">
+                <span class="inline-block px-1.5 py-0.5 rounded text-[11px] font-semibold ${plBadgeClass}">
+                  ${fmtPct(row.plPct)}
+                </span>
+              </td>
+              <td class="py-2.5 px-3 text-slate-600 whitespace-nowrap">${row.notes}</td>
+              <td class="py-2.5 px-3 whitespace-nowrap">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">
+                  ${row.geoBadge}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Dynamic Totals Calculation
+      const sumBook = filtered.reduce((acc, r) => acc + r.bookCost, 0);
+      const sumVal = filtered.reduce((acc, r) => acc + r.value, 0);
+      const sumPL = filtered.reduce((acc, r) => acc + r.pl, 0);
+      const totalPLPct = sumBook > 0 ? (sumPL / sumBook) * 100 : 0;
+
+      document.getElementById('visibleCountBadge').textContent = `Showing ${filtered.length} of ${HOLDINGS_DATA.length} holdings`;
+      document.getElementById('footerCountPill').textContent = `${filtered.length} Holding${filtered.length === 1 ? '' : 's'}`;
+      document.getElementById('footerBookCost').textContent = fmtGBP(sumBook);
+      document.getElementById('footerTodayValue').textContent = fmtGBP(sumVal);
+
+      const footerPLEl = document.getElementById('footerPL');
+      const footerPLPctEl = document.getElementById('footerPLPct');
+      footerPLEl.textContent = fmtSignedGBP(sumPL);
+      footerPLPctEl.textContent = fmtPct(totalPLPct);
+
+      if (sumPL > 0.004) {
+        footerPLEl.className = 'py-3.5 px-3 text-right tabular-nums whitespace-nowrap text-emerald-400';
+        footerPLPctEl.className = 'py-3.5 px-3 text-right tabular-nums whitespace-nowrap text-emerald-400';
+      } else if (sumPL < -0.004) {
+        footerPLEl.className = 'py-3.5 px-3 text-right tabular-nums whitespace-nowrap text-rose-400';
+        footerPLPctEl.className = 'py-3.5 px-3 text-right tabular-nums whitespace-nowrap text-rose-400';
+      } else {
+        footerPLEl.className = 'py-3.5 px-3 text-right tabular-nums whitespace-nowrap text-slate-300';
+        footerPLPctEl.className = 'py-3.5 px-3 text-right tabular-nums whitespace-nowrap text-slate-300';
+      }
+    }
+
+    // Sorting click handlers
+    document.querySelectorAll('th[data-sort]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.getAttribute('data-sort');
+        if (sortState.key === key) {
+          sortState.direction = sortState.direction === 'asc' ? 'desc' : 'asc';
+        } else {
+          sortState.key = key;
+          sortState.direction = (key === 'value' || key === 'pl' || key === 'plPct' || key === 'bookCost') ? 'desc' : 'asc';
+        }
+
+        // Update header indicators
+        document.querySelectorAll('th[data-sort] .sort-indicator').forEach(span => {
+          span.textContent = '⇅';
+          span.className = 'sort-indicator text-slate-400';
+        });
+        const activeIndicator = th.querySelector('.sort-indicator');
+        activeIndicator.textContent = sortState.direction === 'asc' ? '↑' : '↓';
+        activeIndicator.className = 'sort-indicator text-emerald-700 font-bold';
+
+        renderTable();
+      });
+    });
+
+    // Filter listeners
+    searchInput.addEventListener('input', renderTable);
+    wrapperFilter.addEventListener('change', renderTable);
+    assetFilter.addEventListener('change', renderTable);
+    accountFilter.addEventListener('change', renderTable);
+
+    resetFiltersBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      wrapperFilter.value = 'ALL';
+      assetFilter.value = 'ALL';
+      accountFilter.value = 'ALL';
+      sortState = { key: null, direction: 'asc' };
+      document.querySelectorAll('th[data-sort] .sort-indicator').forEach(span => {
+        span.textContent = '⇅';
+        span.className = 'sort-indicator text-slate-400';
+      });
+      renderTable();
+    });
+
+    // Initial table render
+    renderTable();
+  </script>
+</body>
+</html>
